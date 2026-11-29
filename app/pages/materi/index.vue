@@ -33,21 +33,24 @@
       </div>
 
       <!-- Quick Grade Selector Pills -->
-      <div class="flex items-center gap-2 flex-wrap justify-center">
-        <span class="text-xs font-bold text-gray-500 uppercase tracking-wide mr-1">
+      <div class="flex flex-col sm:flex-row items-center gap-2 justify-center w-full sm:w-auto">
+        <span class="text-xs font-black text-gray-500 uppercase tracking-wide">
           {{ language === 'id' ? 'Pilih Kelas:' : 'Select Grade:' }}
         </span>
-        <button
-          v-for="g in 6"
-          :key="g"
-          class="w-10 h-10 rounded-xl font-black text-sm transition-all duration-200"
-          :class="grade === g
-            ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white shadow-md scale-110'
-            : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-grape-300'"
-          @click="selectGrade(g as GradeLevel)"
-        >
-          {{ g }}
-        </button>
+        <div class="grid grid-cols-6 gap-2 w-full max-w-[330px] sm:w-auto sm:flex">
+          <button
+            v-for="g in 6"
+            :key="g"
+            type="button"
+            class="w-full aspect-square sm:w-11 sm:h-11 min-h-[44px] rounded-2xl font-black text-base transition-all duration-200 flex items-center justify-center"
+            :class="grade === g
+              ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white shadow-md scale-105'
+              : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-grape-300'"
+            @click="selectGrade(g as GradeLevel)"
+          >
+            {{ g }}
+          </button>
+        </div>
       </div>
     </section>
 

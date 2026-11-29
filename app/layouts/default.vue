@@ -16,48 +16,51 @@
 
         <!-- Desktop Student Navigation Links (md+) -->
         <nav class="hidden md:flex items-center gap-1 text-xs lg:text-sm font-extrabold">
-          <NuxtLink
-            to="/"
-            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all"
-            active-class="bg-sky-100 text-sky-700 border border-sky-200 shadow-xs"
-            exact-active-class="bg-sky-100 text-sky-700 border border-sky-200 shadow-xs"
-            :class="$route.path === '/' ? '' : 'text-gray-600 hover:bg-sky-50'"
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all cursor-pointer"
+            :class="route.path === '/' ? 'bg-sky-100 text-sky-700 border border-sky-200 shadow-xs' : 'text-gray-600 hover:bg-sky-50'"
+            @click="goTab('/')"
           >
             <span>🗺️</span>
             <span>{{ language === 'id' ? 'Peta' : 'Map' }}</span>
-          </NuxtLink>
+          </button>
 
-          <NuxtLink
-            to="/materi"
-            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all"
-            :class="$route.path.startsWith('/materi') ? 'bg-grape-100 text-grape-700 border border-grape-200 shadow-xs' : 'text-gray-600 hover:bg-grape-50'"
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all cursor-pointer"
+            :class="route.path.startsWith('/materi') ? 'bg-grape-100 text-grape-700 border border-grape-200 shadow-xs' : 'text-gray-600 hover:bg-grape-50'"
+            @click="goTab('/materi')"
           >
             <span>📚</span>
             <span>{{ language === 'id' ? 'Materi' : 'Lessons' }}</span>
-          </NuxtLink>
+          </button>
 
-          <NuxtLink
-            to="/play"
-            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all"
-            :class="$route.path.startsWith('/play') ? 'bg-mint-100 text-mint-700 border border-mint-200 shadow-xs' : 'text-gray-600 hover:bg-mint-50'"
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all cursor-pointer"
+            :class="route.path.startsWith('/play') ? 'bg-mint-100 text-mint-700 border border-mint-200 shadow-xs' : 'text-gray-600 hover:bg-mint-50'"
+            @click="goTab('/play')"
           >
             <span>🎮</span>
             <span>{{ language === 'id' ? 'Mini-Game' : 'Mini-Games' }}</span>
-          </NuxtLink>
+          </button>
 
-          <NuxtLink
-            to="/shop"
-            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all"
-            :class="$route.path.startsWith('/shop') ? 'bg-sunny-200 text-sunny-800 border border-sunny-300 shadow-xs' : 'text-gray-600 hover:bg-sunny-100'"
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all cursor-pointer"
+            :class="route.path.startsWith('/shop') ? 'bg-sunny-200 text-sunny-800 border border-sunny-300 shadow-xs' : 'text-gray-600 hover:bg-sunny-100'"
+            @click="goTab('/shop')"
           >
             <span>🛍️</span>
             <span>{{ language === 'id' ? 'Koleksi' : 'Shop' }}</span>
-          </NuxtLink>
+          </button>
 
-          <NuxtLink
-            to="/review"
-            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all relative"
-            :class="$route.path.startsWith('/review') ? 'bg-coral-100 text-coral-700 border border-coral-200 shadow-xs' : 'text-gray-600 hover:bg-coral-50'"
+          <button
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 lg:px-3 py-1.5 rounded-2xl transition-all relative cursor-pointer"
+            :class="route.path.startsWith('/review') ? 'bg-coral-100 text-coral-700 border border-coral-200 shadow-xs' : 'text-gray-600 hover:bg-coral-50'"
+            @click="goTab('/review')"
           >
             <span>🎯</span>
             <span>{{ language === 'id' ? 'Ulangi' : 'Review' }}</span>
@@ -69,7 +72,7 @@
                 {{ mistakes.length }}
               </span>
             </ClientOnly>
-          </NuxtLink>
+          </button>
         </nav>
 
         <!-- Right Controls (compact on phone so NEVER overflows 320px–390px!) -->
@@ -183,52 +186,57 @@
       🧮 Let's Math-Trip! — {{ language === 'id' ? 'Belajar Matematika Sambil Bermain Penuh Ceria!' : 'Playful Math Adventures Every Day!' }} 🌈
     </footer>
 
-    <!-- Native-Style Mobile Bottom Navigation Bar (< md screens) -->
+    <!-- Native-Style Mobile Bottom Navigation Bar (< md screens — instant single-tap buttons!) -->
     <nav
-      class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t-2 border-sky-100 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] safe-bottom"
+      class="md:hidden fixed bottom-0 inset-x-0 z-[60] bg-white/95 backdrop-blur-md border-t-2 border-sky-100 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] safe-bottom"
       :aria-label="language === 'id' ? 'Navigasi Siswa' : 'Student Navigation'"
     >
       <div class="grid grid-cols-5 gap-0.5 px-1.5 pt-1.5 pb-1">
-        <NuxtLink
-          to="/"
-          class="flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-extrabold transition-all"
-          :class="$route.path === '/' ? 'bg-sky-100 text-sky-700' : 'text-gray-600'"
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition-all select-none active:scale-95 cursor-pointer"
+          :class="route.path === '/' ? 'bg-sky-100 text-sky-700' : 'text-gray-600'"
+          @click="goTab('/')"
         >
           <span class="text-lg leading-none">🗺️</span>
           <span class="mt-0.5 truncate">{{ language === 'id' ? 'Peta' : 'Map' }}</span>
-        </NuxtLink>
+        </button>
 
-        <NuxtLink
-          to="/materi"
-          class="flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-extrabold transition-all"
-          :class="$route.path.startsWith('/materi') ? 'bg-grape-100 text-grape-700' : 'text-gray-600'"
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition-all select-none active:scale-95 cursor-pointer"
+          :class="route.path.startsWith('/materi') ? 'bg-grape-100 text-grape-700' : 'text-gray-600'"
+          @click="goTab('/materi')"
         >
           <span class="text-lg leading-none">📚</span>
           <span class="mt-0.5 truncate">{{ language === 'id' ? 'Materi' : 'Learn' }}</span>
-        </NuxtLink>
+        </button>
 
-        <NuxtLink
-          to="/play"
-          class="flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-extrabold transition-all"
-          :class="$route.path.startsWith('/play') ? 'bg-mint-100 text-mint-700' : 'text-gray-600'"
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition-all select-none active:scale-95 cursor-pointer"
+          :class="route.path.startsWith('/play') ? 'bg-mint-100 text-mint-700' : 'text-gray-600'"
+          @click="goTab('/play')"
         >
           <span class="text-lg leading-none">🎮</span>
           <span class="mt-0.5 truncate">{{ language === 'id' ? 'Game' : 'Play' }}</span>
-        </NuxtLink>
+        </button>
 
-        <NuxtLink
-          to="/shop"
-          class="flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-extrabold transition-all"
-          :class="$route.path.startsWith('/shop') ? 'bg-sunny-200 text-sunny-800' : 'text-gray-600'"
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition-all select-none active:scale-95 cursor-pointer"
+          :class="route.path.startsWith('/shop') ? 'bg-sunny-200 text-sunny-800' : 'text-gray-600'"
+          @click="goTab('/shop')"
         >
           <span class="text-lg leading-none">🛍️</span>
           <span class="mt-0.5 truncate">{{ language === 'id' ? 'Koleksi' : 'Shop' }}</span>
-        </NuxtLink>
+        </button>
 
-        <NuxtLink
-          to="/review"
-          class="flex flex-col items-center justify-center py-1 rounded-2xl text-[11px] font-extrabold transition-all relative"
-          :class="$route.path.startsWith('/review') ? 'bg-coral-100 text-coral-700' : 'text-gray-600'"
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition-all select-none active:scale-95 cursor-pointer relative"
+          :class="route.path.startsWith('/review') ? 'bg-coral-100 text-coral-700' : 'text-gray-600'"
+          @click="goTab('/review')"
         >
           <span class="text-lg leading-none">🎯</span>
           <span class="mt-0.5 truncate">{{ language === 'id' ? 'Ulangi' : 'Review' }}</span>
@@ -240,7 +248,7 @@
               {{ mistakes.length }}
             </span>
           </ClientOnly>
-        </NuxtLink>
+        </button>
       </div>
     </nav>
   </div>
@@ -248,12 +256,11 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { useGameProgress } from '~/composables/useGameProgress'
 import { useKidAudio } from '~/composables/useKidAudio'
 import type { GradeLevel } from '~~/shared/types/math'
 
-const $route = useRoute()
+const route = useRoute()
 const {
   stars,
   gems,
@@ -270,6 +277,21 @@ const { isMuted, toggleMute, playSfx, stopSpeaking } = useKidAudio()
 
 const currentGrade = ref<GradeLevel>(grade.value)
 
+async function goTab(path: string) {
+  stopSpeaking()
+  playSfx('click')
+  if (route.path === path) {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    return
+  }
+  await navigateTo(path)
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }
+}
+
 watch(currentGrade, (g) => {
   setGrade(g as GradeLevel)
   playSfx('click')
@@ -285,7 +307,7 @@ watch(progressMuted, (m) => {
   isMuted.value = m
 })
 
-watch(() => $route.fullPath, () => {
+watch(() => route.fullPath, () => {
   stopSpeaking()
 })
 
