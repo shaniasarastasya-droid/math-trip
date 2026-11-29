@@ -1,18 +1,18 @@
 <template>
   <!-- Landing Page: Colorful, Kid-Friendly World Map Hub (100% Student Experience) -->
-  <div class="max-w-6xl mx-auto px-4 py-6 md:py-8 space-y-8 md:space-y-10 relative">
+  <div class="max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6 md:py-8 space-y-6 sm:space-y-8 md:space-y-10 relative">
     <!-- ============ 1. COLORFUL HERO SECTION + FLOATING ANIMAL MASCOT ============ -->
-    <section class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-100 via-sunny-100/85 to-coral-100/80 border-4 border-white shadow-xl p-6 md:p-10">
+    <section class="relative overflow-hidden rounded-3xl sm:rounded-[2rem] bg-gradient-to-br from-sky-100 via-sunny-100/85 to-coral-100/80 border-2 sm:border-4 border-white shadow-xl p-4 sm:p-6 md:p-10">
       <!-- Playful Floating Decorative Clouds & Sparkles (non-interactive) -->
-      <div class="absolute top-4 left-6 text-3xl opacity-55 animate-float-slow pointer-events-none select-none">☁️</div>
-      <div class="absolute top-6 right-10 text-2xl opacity-60 animate-sparkle pointer-events-none select-none">✨</div>
-      <div class="absolute bottom-5 left-10 text-2xl opacity-50 animate-float pointer-events-none select-none">🌈</div>
-      <div class="absolute bottom-6 right-8 text-3xl opacity-50 animate-float-slow pointer-events-none select-none">⭐</div>
+      <div class="absolute top-3 left-4 text-2xl sm:text-3xl opacity-50 animate-float-slow pointer-events-none select-none">☁️</div>
+      <div class="absolute top-4 right-5 text-xl sm:text-2xl opacity-55 animate-sparkle pointer-events-none select-none">✨</div>
+      <div class="hidden sm:block absolute bottom-5 left-10 text-2xl opacity-50 animate-float pointer-events-none select-none">🌈</div>
+      <div class="hidden sm:block absolute bottom-6 right-8 text-3xl opacity-50 animate-float-slow pointer-events-none select-none">⭐</div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
         <!-- Left: Cheerful Title, Grade Selector & Primary CTAs -->
-        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 bg-white/90 border-2 border-sunny-300 text-grape-700 px-4 py-1.5 rounded-full text-xs md:text-sm font-black shadow-xs">
+        <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
+          <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-white/90 border-2 border-sunny-300 text-grape-700 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs md:text-sm font-black shadow-xs">
             <span>🚀</span>
             <span>
               {{ isEn
@@ -22,13 +22,13 @@
             </span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight">
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-black leading-tight tracking-tight">
             <span class="bg-gradient-to-r from-grape-600 via-coral-500 to-sky-600 bg-clip-text text-transparent">
               Let's Math-Trip!
             </span>
           </h1>
 
-          <p class="text-base md:text-lg text-gray-700 font-bold max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <p class="text-sm sm:text-base md:text-lg text-gray-700 font-bold max-w-xl mx-auto lg:mx-0 leading-relaxed">
             {{ isEn
               ? 'Explore sunny math islands, collect shining stars & gems, dress up your cute animal buddy, and become a Math Hero!'
               : 'Jelajahi pulau matematika penuh warna, kumpulkan bintang & berlian, dandani maskot hewanmu, dan jadilah Jagoan Matematika!'
@@ -37,12 +37,12 @@
 
           <!-- XP Progress Pill -->
           <ClientOnly>
-            <div class="max-w-md mx-auto lg:mx-0 bg-white/85 rounded-2xl p-3 border-2 border-white shadow-xs space-y-1.5">
+            <div class="max-w-md mx-auto lg:mx-0 bg-white/85 rounded-2xl p-2.5 sm:p-3 border-2 border-white shadow-xs space-y-1.5">
               <div class="flex items-center justify-between text-xs font-black text-gray-600">
                 <span>🌟 Level {{ level }}</span>
                 <span class="text-grape-600">{{ xp }} XP • {{ levelProgressPercent }}/100</span>
               </div>
-              <div class="h-3 bg-sky-100 rounded-full overflow-hidden">
+              <div class="h-2.5 sm:h-3 bg-sky-100 rounded-full overflow-hidden">
                 <div
                   class="h-full bg-gradient-to-r from-mint-400 via-sky-400 to-grape-500 rounded-full transition-all duration-500"
                   :style="{ width: `${levelProgressPercent}%` }"
@@ -51,50 +51,54 @@
             </div>
           </ClientOnly>
 
-          <!-- Quick Grade Picker Pills -->
+          <!-- Quick Grade Picker Pills (1 clean row on mobile!) -->
           <ClientOnly>
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
-              <span class="text-xs font-black text-gray-600 uppercase tracking-wide mr-1">
-                {{ isEn ? 'Grade:' : 'Kelas:' }}
-              </span>
-              <button
-                v-for="g in 6"
-                :key="g"
-                type="button"
-                class="min-h-[40px] min-w-[40px] px-3 rounded-2xl font-black text-sm transition-all border-2"
-                :class="grade === g
-                  ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white border-grape-600 shadow-md scale-105'
-                  : 'bg-white/90 text-gray-700 border-white hover:border-sky-300'"
-                @click="pickGrade(g as GradeLevel)"
-              >
-                {{ g }}
-              </button>
+            <div class="space-y-1.5 pt-0.5">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-center lg:justify-start gap-2">
+                <span class="text-xs font-black text-gray-600 uppercase tracking-wide">
+                  {{ isEn ? 'Grade:' : 'Kelas:' }}
+                </span>
+                <div class="grid grid-cols-6 sm:flex gap-1.5 sm:gap-2 max-w-xs mx-auto sm:mx-0">
+                  <button
+                    v-for="g in 6"
+                    :key="g"
+                    type="button"
+                    class="h-10 sm:w-10 rounded-xl sm:rounded-2xl font-black text-sm transition-all border-2 flex items-center justify-center"
+                    :class="grade === g
+                      ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white border-grape-600 shadow-md scale-105'
+                      : 'bg-white/90 text-gray-700 border-white hover:border-sky-300'"
+                    @click="pickGrade(g as GradeLevel)"
+                  >
+                    {{ g }}
+                  </button>
+                </div>
+              </div>
             </div>
           </ClientOnly>
 
-          <!-- Cheerful Main Action Buttons -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <!-- Cheerful Main Action Buttons (clean 2x2 grid on phones, inline on tablet/desktop) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
             <a
               href="#adventure-map"
-              class="kid-btn-primary text-base md:text-lg px-6 py-3.5 shadow-lg"
+              class="kid-btn-primary text-xs sm:text-base md:text-lg px-3 sm:px-6 py-3 sm:py-3.5 shadow-lg text-center"
             >
-              🗺️ {{ isEn ? 'Start Adventure!' : 'Mulai Petualangan!' }}
+              🗺️ {{ isEn ? 'Adventure!' : 'Petualangan!' }}
             </a>
             <NuxtLink
               to="/play"
-              class="kid-btn-success text-base px-5 py-3.5 shadow-md"
+              class="kid-btn-success text-xs sm:text-base px-3 sm:px-5 py-3 sm:py-3.5 shadow-md text-center"
             >
               🎮 {{ isEn ? 'Mini-Games' : 'Mini-Game' }}
             </NuxtLink>
             <NuxtLink
               to="/materi"
-              class="kid-btn-warning text-base px-5 py-3.5 shadow-md"
+              class="kid-btn-warning text-xs sm:text-base px-3 sm:px-5 py-3 sm:py-3.5 shadow-md text-center"
             >
               📖 {{ isEn ? 'Learn First' : 'Ruang Materi' }}
             </NuxtLink>
             <NuxtLink
               to="/shop"
-              class="kid-btn-coral text-base px-5 py-3.5 shadow-md"
+              class="kid-btn-coral text-xs sm:text-base px-3 sm:px-5 py-3 sm:py-3.5 shadow-md text-center"
             >
               📒 {{ isEn ? 'Stickers & Shop' : 'Album & Hadiah' }}
             </NuxtLink>

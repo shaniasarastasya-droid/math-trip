@@ -1,9 +1,9 @@
 <template>
   <!-- Mini-Games Page (/play): Relaxed Matching & Ordering Games with Personal Best -->
-  <div class="max-w-5xl mx-auto px-4 py-7 space-y-7 pb-24">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-5 sm:space-y-7 pb-10">
     <!-- Colorful Hero + Personal Best Trophy Strip -->
-    <section class="kid-card bg-gradient-to-br from-sky-100 via-sunny-50 to-mint-100 border-2 border-sky-300 p-6 md:p-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+    <section class="kid-card bg-gradient-to-br from-sky-100 via-sunny-50 to-mint-100 border-2 border-sky-300 p-4 sm:p-6 md:p-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6">
         <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
           <ClientOnly>
             <FloatingMascot
@@ -19,10 +19,10 @@
             <span class="inline-flex items-center gap-1.5 bg-white/90 border border-sky-200 text-sky-700 px-3 py-1 rounded-full text-xs font-black">
               🎮 {{ isEn ? `Grade ${grade} Relaxed Playroom` : `Arena Mini-Game Santai • Kelas ${grade}` }}
             </span>
-            <h1 class="text-3xl md:text-4xl font-black text-gray-800">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-gray-800">
               {{ isEn ? 'Math Mini-Games!' : 'Mini-Game Matematika!' }}
             </h1>
-            <p class="text-sm md:text-base font-bold text-gray-600 max-w-lg">
+            <p class="text-xs sm:text-sm md:text-base font-bold text-gray-600 max-w-lg">
               {{ isEn
                 ? 'No stressful countdown timers — play at your own happy pace and set your Personal Best!'
                 : 'Tanpa hitung mundur yang menegangkan — bermainlah dengan santai dan lampaui rekor terbaikmu sendiri!'
@@ -33,7 +33,7 @@
 
         <!-- Personal Best Summary Box -->
         <ClientOnly>
-          <div class="bg-white/90 rounded-2xl border-2 border-sunny-300 p-4 min-w-[230px] space-y-2 shadow-xs">
+          <div class="bg-white/90 rounded-2xl border-2 border-sunny-300 p-3.5 sm:p-4 w-full md:w-auto md:min-w-[230px] space-y-2 shadow-xs">
             <p class="text-xs font-black uppercase tracking-wide text-sunny-800 flex items-center gap-1.5">
               <span>🏆</span>
               <span>{{ isEn ? 'Your Personal Best' : 'Rekor Terbaikmu' }}</span>
@@ -53,28 +53,28 @@
       </div>
     </section>
 
-    <!-- Game Mode Switcher Tabs -->
-    <div class="flex flex-wrap items-center justify-center gap-3">
+    <!-- Game Mode Switcher Tabs (clean 2-col on mobile) -->
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3">
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-3 px-6"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 sm:py-3 px-3 sm:px-6 text-center"
         :class="activeGame === 'match'
           ? 'bg-gradient-to-r from-sky-400 to-grape-500 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-sky-50'"
         @click="switchGame('match')"
       >
-        🃏 {{ isEn ? 'Math Match Cards' : 'Cocokkan Kartu Angka' }}
+        🃏 {{ isEn ? 'Match Cards' : 'Kartu Angka' }}
       </button>
 
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-3 px-6"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 sm:py-3 px-3 sm:px-6 text-center"
         :class="activeGame === 'order'
           ? 'bg-gradient-to-r from-mint-400 to-sky-500 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-mint-50'"
         @click="switchGame('order')"
       >
-        🚂 {{ isEn ? 'Number Order Train' : 'Susun Kereta Urutan' }}
+        🚂 {{ isEn ? 'Order Train' : 'Kereta Urutan' }}
       </button>
     </div>
 
@@ -99,16 +99,16 @@
             </p>
           </div>
 
-          <div class="flex items-center gap-2.5">
-            <span class="px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-800 font-black text-xs sm:text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-black text-xs sm:text-sm">
               🔄 {{ isEn ? 'Moves:' : 'Langkah:' }} {{ matchMoves }}
             </span>
-            <span class="px-3.5 py-1.5 rounded-full bg-mint-100 text-mint-800 font-black text-xs sm:text-sm">
+            <span class="px-3 py-1 rounded-full bg-mint-100 text-mint-800 font-black text-xs sm:text-sm">
               ✅ {{ matchedPairsCount }} / 6
             </span>
             <button
               type="button"
-              class="min-h-[38px] px-3 py-1.5 rounded-xl bg-sunny-100 hover:bg-sunny-200 border border-sunny-300 text-sunny-900 font-black text-xs"
+              class="min-h-[36px] px-3 py-1 rounded-xl bg-sunny-100 hover:bg-sunny-200 border border-sunny-300 text-sunny-900 font-black text-xs"
               @click="resetMatchGame"
             >
               🔀 {{ isEn ? 'New Deck' : 'Acak Baru' }}
@@ -119,16 +119,16 @@
         <!-- Win Celebration Banner -->
         <div
           v-if="matchWon"
-          class="rounded-3xl bg-gradient-to-r from-mint-100 via-sunny-100 to-sky-100 border-2 border-mint-400 p-5 text-center space-y-3 animate-pop"
+          class="rounded-3xl bg-gradient-to-r from-mint-100 via-sunny-100 to-sky-100 border-2 border-mint-400 p-4 sm:p-5 text-center space-y-3 animate-pop"
         >
           <p class="text-4xl">🎉 🏆 🎉</p>
-          <h3 class="text-2xl font-black text-gray-800">
+          <h3 class="text-xl sm:text-2xl font-black text-gray-800">
             {{ matchNewBest
               ? (isEn ? 'NEW PERSONAL BEST!' : 'REKOR PRIBADI BARU!')
               : (isEn ? 'All Pairs Matched!' : 'Semua Pasangan Cocok!')
             }}
           </h3>
-          <p class="text-sm md:text-base font-bold text-gray-700">
+          <p class="text-xs sm:text-sm md:text-base font-bold text-gray-700">
             {{ isEn
               ? `Finished in ${matchMoves} flips! You earned +${matchLastReward.stars} ⭐ & +${matchLastReward.gems} 💎!`
               : `Selesai dalam ${matchMoves} langkah! Kamu mendapat +${matchLastReward.stars} ⭐ & +${matchLastReward.gems} 💎!`
@@ -139,13 +139,13 @@
           </button>
         </div>
 
-        <!-- 4x3 Card Grid -->
-        <div class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4">
+        <!-- 4x3 Card Grid (3-col mobile, 4-col tablet/desktop) -->
+        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-4">
           <button
             v-for="card in matchCards"
             :key="card.uid"
             type="button"
-            class="h-24 sm:h-28 rounded-2xl border-2 font-black text-base sm:text-xl flex flex-col items-center justify-center p-2 transition-all duration-300 select-none"
+            class="h-20 sm:h-28 rounded-xl sm:rounded-2xl border-2 font-black text-sm sm:text-xl flex flex-col items-center justify-center p-1.5 sm:p-2 transition-all duration-300 select-none"
             :class="card.matched
               ? 'bg-mint-100 border-mint-400 text-mint-800 scale-95 opacity-85 cursor-default'
               : card.flipped
@@ -192,17 +192,17 @@
         </div>
 
         <!-- Train Track Slots (Already Placed) -->
-        <div class="bg-gradient-to-r from-sky-50 via-mint-50 to-sunny-50 rounded-3xl border-2 border-dashed border-sky-300 p-4 sm:p-5 space-y-3">
-          <div class="flex items-center gap-2 overflow-x-auto pb-1 justify-center flex-wrap">
-            <span class="text-3xl sm:text-4xl">🚂</span>
+        <div class="bg-gradient-to-r from-sky-50 via-mint-50 to-sunny-50 rounded-2xl sm:rounded-3xl border-2 border-dashed border-sky-300 p-3 sm:p-5 space-y-3">
+          <div class="flex items-center gap-1.5 sm:gap-2 pb-1 justify-center flex-wrap">
+            <span class="text-2xl sm:text-4xl">🚂</span>
             <div
               v-for="(slotVal, idx) in orderTarget"
               :key="idx"
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 flex items-center justify-center font-black text-xl sm:text-2xl transition-all"
+              class="w-12 h-12 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl border-2 flex items-center justify-center font-black text-lg sm:text-2xl transition-all"
               :class="idx < orderPlaced.length
                 ? 'bg-mint-400 border-mint-500 text-white shadow-md animate-pop'
                 : idx === orderPlaced.length
-                  ? 'bg-white border-sunny-400 text-sunny-500 ring-4 ring-sunny-200'
+                  ? 'bg-white border-sunny-400 text-sunny-500 ring-2 sm:ring-4 ring-sunny-200'
                   : 'bg-white/70 border-gray-200 text-gray-300'"
             >
               {{ idx < orderPlaced.length ? orderPlaced[idx] : '?' }}
@@ -219,7 +219,7 @@
         <!-- Gentle Feedback Message -->
         <div
           v-if="orderFeedback"
-          class="text-center py-2.5 px-4 rounded-2xl font-black text-sm animate-pop"
+          class="text-center py-2.5 px-4 rounded-2xl font-black text-xs sm:text-sm animate-pop"
           :class="orderFeedbackType === 'good'
             ? 'bg-mint-100 border-2 border-mint-300 text-mint-800'
             : 'bg-sunny-100 border-2 border-sunny-300 text-sunny-900'"
@@ -228,12 +228,12 @@
         </div>
 
         <!-- Shuffled Number Tiles to Tap -->
-        <div class="flex flex-wrap items-center justify-center gap-3.5 py-2">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 py-2">
           <button
             v-for="tile in orderTiles"
             :key="tile.uid"
             type="button"
-            class="min-w-[72px] h-16 px-4 rounded-2xl font-black text-2xl border-2 transition-all duration-200"
+            class="min-w-[56px] sm:min-w-[72px] h-14 sm:h-16 px-3 sm:px-4 rounded-xl sm:rounded-2xl font-black text-xl sm:text-2xl border-2 transition-all duration-200"
             :class="tile.used
               ? 'opacity-25 scale-90 bg-gray-100 border-gray-200 text-gray-400 cursor-default'
               : wrongTileUid === tile.uid

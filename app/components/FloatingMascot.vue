@@ -3,15 +3,15 @@
   <div
     :class="[
       mode === 'corner'
-        ? 'fixed bottom-4 right-4 z-40 pointer-events-none flex flex-col items-end gap-2'
-        : 'inline-flex flex-col items-center relative'
+        ? 'fixed bottom-20 right-3 md:bottom-4 md:right-4 z-40 pointer-events-none flex flex-col items-end gap-2'
+        : 'inline-flex flex-col items-center relative max-w-full'
     ]"
   >
     <!-- Speech Bubble (appears above mascot on click or when custom message is active) -->
     <Transition name="bubble">
       <div
         v-if="showBubble && activeGreeting"
-        class="pointer-events-auto relative bg-white/95 backdrop-blur-md border-2 border-sunny-300 shadow-lg rounded-2xl px-3.5 py-2.5 max-w-[230px] text-center"
+        class="pointer-events-auto relative bg-white/95 backdrop-blur-md border-2 border-sunny-300 shadow-lg rounded-2xl px-3.5 py-2.5 max-w-[min(230px,calc(100vw-2rem))] text-center"
         :class="mode === 'corner' ? 'mr-1' : 'mb-2'"
       >
         <p class="text-xs md:text-sm font-extrabold text-gray-700 leading-snug">

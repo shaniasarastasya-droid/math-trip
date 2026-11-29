@@ -1,22 +1,22 @@
 <template>
   <!-- Detail Materi Interaktif per Pulau (Bilingual ID / EN) -->
-  <div class="max-w-4xl mx-auto px-4 py-6 space-y-8">
-    <!-- Top Breadcrumb & Controls -->
-    <div class="flex items-center justify-between gap-3">
+  <div class="max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 space-y-6 sm:space-y-8">
+    <!-- Top Breadcrumb & Controls (wraps cleanly on narrow phones) -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <NuxtLink
         to="/materi"
-        class="kid-btn bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 text-sm py-2 px-3.5"
+        class="kid-btn bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 text-xs sm:text-sm py-2 px-3"
       >
-        {{ language === 'id' ? '← Kembali ke Daftar Materi' : '← Back to Lesson Catalog' }}
+        {{ language === 'id' ? '← Daftar Materi' : '← All Lessons' }}
       </NuxtLink>
 
       <div class="flex items-center gap-2">
-        <span class="text-xs font-black bg-grape-100 text-grape-700 px-3 py-1.5 rounded-full">
+        <span class="text-xs font-black bg-grape-100 text-grape-700 px-2.5 sm:px-3 py-1.5 rounded-full">
           {{ language === 'id' ? `Kelas ${grade}` : `Grade ${grade}` }}
         </span>
         <NuxtLink
           :to="`/adventure/${islandId}`"
-          class="kid-btn-success text-sm py-2 px-4 shadow-sm"
+          class="kid-btn-success text-xs sm:text-sm py-2 px-3.5 sm:px-4 shadow-sm"
         >
           {{ language === 'id' ? '⚔️ Mulai Kuis' : '⚔️ Start Quiz' }}
         </NuxtLink>
@@ -153,10 +153,12 @@
           }}
         </p>
 
-        <!-- Visual Manipulative Instance -->
+        <!-- Visual Manipulative Instance (100% Interactive Playground Mode) -->
         <VisualManipulative
+          :key="`${islandId}-g${grade}-${playgroundResetTick}`"
           :type="lesson.manipulativeType"
           :data="playgroundData"
+          :interactive="true"
         />
 
         <!-- Controls for playground customization -->
@@ -167,6 +169,7 @@
               {{ language === 'id' ? 'Jumlah Benda:' : 'Item Count:' }}
             </span>
             <button
+              type="button"
               class="w-8 h-8 rounded-lg bg-gray-100 font-bold hover:bg-gray-200 active:scale-95"
               @click="adjustPlaygroundCount(-1)"
             >
@@ -174,6 +177,7 @@
             </button>
             <span class="font-black text-sm w-6 text-center">{{ playgroundData.count }}</span>
             <button
+              type="button"
               class="w-8 h-8 rounded-lg bg-gray-100 font-bold hover:bg-gray-200 active:scale-95"
               @click="adjustPlaygroundCount(1)"
             >
@@ -181,15 +185,16 @@
             </button>
           </div>
 
-          <!-- Quick adjuster for fraction bar -->
-          <div v-if="lesson.manipulativeType === 'fraction-bar'" class="flex items-center gap-3">
+          <!-- Quick adjuster for fraction bar / circle -->
+          <div v-if="lesson.manipulativeType === 'fraction-bar' || lesson.manipulativeType === 'fraction-circle'" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             <span class="text-xs font-bold text-gray-500">
               {{ language === 'id' ? 'Penyebut (Potongan):' : 'Denominator (Parts):' }}
             </span>
-            <div class="flex gap-1.5">
+            <div class="flex flex-wrap justify-center gap-1.5">
               <button
                 v-for="d in [2, 3, 4, 5, 6, 8]"
                 :key="d"
+                type="button"
                 class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all"
                 :class="playgroundData.denominator === d
                   ? 'bg-grape-500 text-white'
@@ -203,10 +208,11 @@
 
           <!-- Reset Playground Button -->
           <button
+            type="button"
             class="text-xs font-bold text-gray-500 hover:text-gray-700 underline"
             @click="resetPlayground"
           >
-            {{ language === 'id' ? 'Kembalikan Awal' : 'Reset Playground' }}
+            ↺ {{ language === 'id' ? 'Kembalikan Awal' : 'Reset Playground' }}
           </button>
         </div>
       </div>
@@ -245,7 +251,7 @@
 
         <!-- Step-by-Step Stepper -->
         <div class="space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-black text-gray-500 uppercase tracking-wide">
               {{ language === 'id' ? 'Langkah Penyelesaian (Klik langkah untuk melihat):' : 'Solution Steps (Click to reveal):' }}
             </span>
@@ -262,13 +268,13 @@
             <div
               v-for="(step, sIdx) in example.steps"
               :key="sIdx"
-              class="rounded-2xl border-2 p-4 transition-all duration-200 cursor-pointer"
+              class="rounded-2xl border-2 p-3 sm:p-4 transition-all duration-200 cursor-pointer"
               :class="sIdx <= currentStepIndex
                 ? 'bg-white border-grape-300 shadow-sm'
                 : 'bg-gray-50 border-gray-200 opacity-60'"
               @click="currentStepIndex = sIdx"
             >
-              <div class="flex items-start gap-3">
+              <div class="flex items-start gap-2.5 sm:gap-3">
                 <span
                   class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black shrink-0 transition-colors"
                   :class="sIdx <= currentStepIndex
@@ -278,8 +284,8 @@
                   {{ step.stepNumber }}
                 </span>
 
-                <div class="flex-1 space-y-1">
-                  <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
                     <h4 class="font-bold text-sm md:text-base text-gray-800">
                       {{ step.instruction }}
                     </h4>
@@ -299,7 +305,7 @@
           </div>
 
           <!-- Stepper Navigation Buttons -->
-          <div class="flex items-center justify-between pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
             <button
               class="kid-btn bg-gray-100 text-gray-600 text-xs py-2 px-3 rounded-xl font-bold"
               :disabled="currentStepIndex === 0"
@@ -399,7 +405,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, reactive, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ISLANDS } from '~/data/islands'
 import { getLocalizedLesson } from '~/data/lessons'
@@ -418,21 +424,25 @@ const { speak, stopSpeaking, playSfx, isSpeaking } = useKidAudio()
 const lesson = computed(() => getLocalizedLesson(islandId.value, grade.value, language.value))
 const isDone = computed(() => isLessonCompleted(islandId.value, grade.value))
 
-// Playground reactive state
-const playgroundData = reactive<Record<string, any>>({})
+// Playground reactive state (deterministically initialized + cleanly resets on lesson/grade switch)
+const playgroundData = ref<Record<string, unknown>>(
+  JSON.parse(JSON.stringify(lesson.value.manipulativeData || {}))
+)
+const playgroundResetTick = ref(0)
 
 function syncPlaygroundData() {
-  Object.assign(playgroundData, JSON.parse(JSON.stringify(lesson.value.manipulativeData || {})))
+  playgroundData.value = JSON.parse(JSON.stringify(lesson.value.manipulativeData || {}))
 }
 
 onMounted(() => {
   syncPlaygroundData()
 })
 
-watch(() => lesson.value, () => {
+watch(() => [islandId.value, grade.value], () => {
   syncPlaygroundData()
   currentStepIndex.value = 0
-}, { deep: true })
+  playgroundResetTick.value++
+})
 
 watch(language, () => {
   stopSpeaking()
@@ -440,19 +450,27 @@ watch(language, () => {
 
 // Playground adjusters
 function adjustPlaygroundCount(delta: number) {
-  const current = (playgroundData.count as number) || 5
-  playgroundData.count = Math.max(1, Math.min(20, current + delta))
+  const current = Number(playgroundData.value.count) || 5
+  playgroundData.value = {
+    ...playgroundData.value,
+    count: Math.max(1, Math.min(20, current + delta)),
+  }
   playSfx('click')
 }
 
 function setFractionDenominator(d: number) {
-  playgroundData.denominator = d
-  playgroundData.numerator = Math.min((playgroundData.numerator as number) || 1, d - 1)
+  const curNum = Number(playgroundData.value.numerator) || 1
+  playgroundData.value = {
+    ...playgroundData.value,
+    denominator: d,
+    numerator: Math.min(curNum, d),
+  }
   playSfx('click')
 }
 
 function resetPlayground() {
   syncPlaygroundData()
+  playgroundResetTick.value++
   playSfx('click')
 }
 

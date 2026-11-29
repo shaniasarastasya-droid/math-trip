@@ -18,11 +18,11 @@
         </div>
       </div>
 
-      <!-- Mode Pills -->
-      <div class="flex flex-wrap gap-1.5">
+      <!-- Mode Pills (clean 3-col grid on phones) -->
+      <div class="grid grid-cols-3 sm:flex gap-1.5">
         <button
           type="button"
-          class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all"
+          class="min-h-[38px] px-2 sm:px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all text-center"
           :class="activeLab === 'fraction'
             ? 'bg-coral-400 text-white border-coral-500 shadow-sm'
             : 'bg-white text-gray-700 border-gray-200 hover:bg-coral-50'"
@@ -33,7 +33,7 @@
 
         <button
           type="button"
-          class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all"
+          class="min-h-[38px] px-2 sm:px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all text-center"
           :class="activeLab === 'array'
             ? 'bg-sky-400 text-white border-sky-500 shadow-sm'
             : 'bg-white text-gray-700 border-gray-200 hover:bg-sky-50'"
@@ -44,7 +44,7 @@
 
         <button
           type="button"
-          class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all"
+          class="min-h-[38px] px-2 sm:px-3 py-1.5 rounded-xl text-xs font-black border-2 transition-all text-center"
           :class="activeLab === 'shape'
             ? 'bg-grape-500 text-white border-grape-600 shadow-sm'
             : 'bg-white text-gray-700 border-gray-200 hover:bg-grape-50'"
@@ -139,13 +139,13 @@
 
     <!-- ============ LAB 2: MULTIPLICATION ARRAY GRID ============ -->
     <div v-else-if="activeLab === 'array'" class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-white/90 rounded-2xl p-4 sm:p-5 border border-sky-200">
-      <div class="md:col-span-6 flex flex-col items-center gap-3">
-        <div class="flex flex-col gap-1.5 p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
-          <div v-for="r in arrRows" :key="r" class="flex gap-1.5">
+      <div class="md:col-span-6 flex flex-col items-center gap-3 overflow-x-auto max-w-full">
+        <div class="flex flex-col gap-1 sm:gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-sky-50 border-2 border-sky-200 min-w-fit">
+          <div v-for="r in arrRows" :key="r" class="flex gap-1 sm:gap-1.5">
             <div
               v-for="c in arrCols"
               :key="c"
-              class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-sky-400 to-grape-400 shadow-xs transition-all duration-200"
+              class="w-5 h-5 sm:w-7 sm:h-7 rounded-md sm:rounded-lg bg-gradient-to-br from-sky-400 to-grape-400 shadow-xs transition-all duration-200"
             />
           </div>
         </div>

@@ -34,27 +34,27 @@
       </Transition>
     </div>
 
-    <!-- Controls: Random, Next, Listen -->
-    <div class="relative z-10 flex flex-wrap items-center gap-2.5 pt-2 border-t border-white/70">
+    <!-- Controls: Random, Next, Listen (clean wrap on phones) -->
+    <div class="relative z-10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 pt-2 border-t border-white/70">
       <button
         type="button"
-        class="kid-btn-warning text-xs md:text-sm py-2 px-4"
+        class="kid-btn-warning text-xs md:text-sm py-2 px-3 sm:px-4"
         @click="randomFact"
       >
-        🎲 {{ isEn ? 'Random Fact' : 'Fakta Acak' }}
+        🎲 {{ isEn ? 'Random' : 'Acak' }}
       </button>
 
       <button
         type="button"
-        class="kid-btn-sky text-xs md:text-sm py-2 px-4"
+        class="kid-btn-sky text-xs md:text-sm py-2 px-3 sm:px-4"
         @click="nextFact"
       >
-        ➡️ {{ isEn ? 'Next Fact' : 'Fakta Berikutnya' }}
+        ➡️ {{ isEn ? 'Next Fact' : 'Berikutnya' }}
       </button>
 
       <button
         type="button"
-        class="kid-btn bg-white border-2 border-sky-200 text-sky-700 hover:bg-sky-50 text-xs md:text-sm py-2 px-4 ml-auto"
+        class="col-span-2 sm:col-span-1 kid-btn bg-white border-2 border-sky-200 text-sky-700 hover:bg-sky-50 text-xs md:text-sm py-2 px-4 sm:ml-auto"
         @click="listenFact"
       >
         <span>{{ isSpeaking ? '⏹️' : '🔊' }}</span>

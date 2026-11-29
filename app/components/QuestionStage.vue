@@ -1,6 +1,6 @@
 <template>
   <!-- QuestionStage: Tactile, stress-free quiz interaction with Combo Streak & step-by-step hints -->
-  <div class="max-w-2xl mx-auto w-full px-4 py-6 space-y-5">
+  <div class="max-w-2xl mx-auto w-full px-3 sm:px-4 py-4 sm:py-6 space-y-4 sm:space-y-5">
     <!-- Top Progress & Mode Banner -->
     <div class="space-y-3">
       <div class="flex items-center gap-3">
@@ -66,7 +66,7 @@
           <span class="inline-block text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700">
             {{ topicLabel(currentQuestion.topic) }}
           </span>
-          <h2 class="text-2xl md:text-3xl font-black text-gray-800 leading-relaxed">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-gray-800 leading-snug sm:leading-relaxed break-words">
             {{ activeQuestionText }}
           </h2>
           <div class="flex items-center justify-center gap-2 flex-wrap">
@@ -141,23 +141,23 @@
         </Transition>
 
         <!-- Tactile Answer Choices -->
-        <div class="grid grid-cols-2 gap-3.5 pt-1">
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5 pt-1">
           <button
             v-for="(choice, idx) in currentQuestion.choices"
             :key="idx"
             type="button"
-            class="kid-btn text-xl md:text-2xl py-4 px-3 transition-all duration-200 relative justify-start sm:justify-center gap-3"
+            class="kid-btn text-lg sm:text-xl md:text-2xl py-3.5 sm:py-4 px-2.5 sm:px-3 transition-all duration-200 relative justify-start sm:justify-center gap-2 sm:gap-3"
             :class="getChoiceClass(choice, idx)"
             :disabled="isAnswered"
             @click="submitAnswer(choice)"
           >
             <span
-              class="w-8 h-8 rounded-xl text-xs font-black flex items-center justify-center shrink-0"
+              class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl text-xs font-black flex items-center justify-center shrink-0"
               :class="getBadgeClass(choice, idx)"
             >
               {{ choiceLetters[idx] }}
             </span>
-            <span class="font-black">{{ choice }}</span>
+            <span class="font-black truncate">{{ choice }}</span>
           </button>
         </div>
 

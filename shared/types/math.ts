@@ -38,6 +38,8 @@ export type ManipulativeType =
   | 'fraction-circle' // Pie/circle fraction
   | 'array'           // Multiplication array
   | 'number-line'     // Number line
+  | 'shape'           // Interactive geometry polygon/circle explorer
+  | 'ruler'           // Interactive centimeter measurement ruler
   | 'none'
 
 /** A step in a step-by-step hint */

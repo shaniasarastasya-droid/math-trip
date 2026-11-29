@@ -1,8 +1,8 @@
 <template>
   <!-- Reward Shop & Student Collection (/shop): Animal Mascots, Accessories & Badges -->
-  <div class="max-w-5xl mx-auto px-4 py-7 space-y-8 pb-20">
+  <div class="max-w-5xl mx-auto px-3 sm:px-4 py-5 sm:py-7 space-y-6 sm:space-y-8 pb-10">
     <!-- Colorful Hero + Live Mascot Dressing Room -->
-    <section class="kid-card bg-gradient-to-br from-sunny-100/90 via-white to-grape-100/80 border-2 border-sunny-300 p-6 md:p-8">
+    <section class="kid-card bg-gradient-to-br from-sunny-100/90 via-white to-grape-100/80 border-2 border-sunny-300 p-4 sm:p-6 md:p-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
         <!-- Left: Info & Balance -->
         <div class="md:col-span-7 space-y-3 text-center md:text-left">
@@ -74,33 +74,33 @@
       </div>
     </Transition>
 
-    <!-- Category Tabs -->
-    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+    <!-- Category Tabs (clean 2x2 grid on phones, horizontal row on tablet/desktop) -->
+    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2 sm:gap-3">
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-2.5 px-4 sm:px-5"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 px-3 sm:px-5 text-center"
         :class="activeTab === 'stickers'
           ? 'bg-gradient-to-r from-sunny-400 to-coral-400 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-sunny-50'"
         @click="switchTab('stickers')"
       >
-        🌟 {{ isEn ? `Sticker Album (${unlockedStickers.length}/${ALL_STICKERS.length})` : `Album Sticker (${unlockedStickers.length}/${ALL_STICKERS.length})` }}
+        🌟 {{ isEn ? `Stickers (${unlockedStickers.length}/${ALL_STICKERS.length})` : `Sticker (${unlockedStickers.length}/${ALL_STICKERS.length})` }}
       </button>
 
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-2.5 px-4 sm:px-5"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 px-3 sm:px-5 text-center"
         :class="activeTab === 'mascot'
           ? 'bg-gradient-to-r from-coral-400 to-sunny-400 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-coral-50'"
         @click="switchTab('mascot')"
       >
-        🦊 {{ isEn ? 'Animal Buddies' : 'Teman Hewan' }}
+        🦊 {{ isEn ? 'Buddies' : 'Teman Hewan' }}
       </button>
 
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-2.5 px-4 sm:px-5"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 px-3 sm:px-5 text-center"
         :class="activeTab === 'accessory'
           ? 'bg-gradient-to-r from-sky-400 to-grape-500 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-sky-50'"
@@ -111,7 +111,7 @@
 
       <button
         type="button"
-        class="kid-btn text-sm md:text-base py-2.5 px-4 sm:px-5"
+        class="kid-btn text-xs sm:text-sm md:text-base py-2.5 px-3 sm:px-5 text-center"
         :class="activeTab === 'badge'
           ? 'bg-gradient-to-r from-mint-400 to-sky-500 text-white shadow-md'
           : 'bg-white border-2 border-gray-200 text-gray-700 hover:bg-mint-50'"

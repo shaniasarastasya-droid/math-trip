@@ -26,12 +26,12 @@
       <Transition name="pad">
         <div
           v-if="isOpen"
-          class="mt-3 kid-card border-2 border-sky-300 bg-gradient-to-b from-sky-50/70 to-white p-4 space-y-3 shadow-lg"
+          class="mt-3 kid-card border-2 border-sky-300 bg-gradient-to-b from-sky-50/70 to-white p-3 sm:p-4 space-y-3 shadow-lg"
         >
           <!-- Header & Kid-Friendly Controls -->
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2.5">
             <!-- Color Swatches -->
-            <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
               <span class="text-xs font-black text-gray-500 mr-1 hidden sm:inline">
                 {{ isEn ? 'Color:' : 'Warna:' }}
               </span>
@@ -39,10 +39,10 @@
                 v-for="swatch in colors"
                 :key="swatch.hex"
                 type="button"
-                class="min-h-[34px] min-w-[34px] w-8 h-8 rounded-full border-2 transition-transform"
+                class="w-8 h-8 rounded-full border-2 transition-transform"
                 :style="{ backgroundColor: swatch.hex }"
                 :class="!isEraser && activeColor === swatch.hex
-                  ? 'border-gray-900 scale-115 ring-2 ring-sunny-300'
+                  ? 'border-gray-900 scale-110 ring-2 ring-sunny-300'
                   : 'border-white shadow-sm hover:scale-105'"
                 :aria-label="swatch.name"
                 @click="pickColor(swatch.hex)"
@@ -50,13 +50,13 @@
             </div>
 
             <!-- Stroke Thickness + Eraser + Clear -->
-            <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="flex items-center justify-center sm:justify-end gap-1.5 flex-wrap">
               <!-- Thickness options -->
               <button
                 v-for="size in brushSizes"
                 :key="size.value"
                 type="button"
-                class="min-h-[34px] min-w-[34px] px-2 rounded-xl border-2 flex items-center justify-center transition-all"
+                class="h-9 w-9 rounded-xl border-2 flex items-center justify-center transition-all"
                 :class="brushSize === size.value
                   ? 'bg-grape-100 border-grape-400'
                   : 'bg-white border-gray-200 hover:bg-gray-50'"
@@ -72,7 +72,7 @@
               <!-- Eraser -->
               <button
                 type="button"
-                class="min-h-[36px] px-3 py-1 rounded-xl text-xs font-black border-2 transition-all flex items-center gap-1"
+                class="h-9 px-2.5 sm:px-3 rounded-xl text-xs font-black border-2 transition-all flex items-center gap-1"
                 :class="isEraser
                   ? 'bg-coral-100 border-coral-400 text-coral-800 shadow-xs'
                   : 'bg-white border-gray-200 text-gray-600 hover:bg-coral-50'"
@@ -85,7 +85,7 @@
               <!-- Clear Board -->
               <button
                 type="button"
-                class="min-h-[36px] px-3 py-1 rounded-xl text-xs font-black bg-white border-2 border-gray-200 text-gray-600 hover:bg-sunny-100 hover:border-sunny-300 transition-all flex items-center gap-1"
+                class="h-9 px-2.5 sm:px-3 rounded-xl text-xs font-black bg-white border-2 border-gray-200 text-gray-600 hover:bg-sunny-100 hover:border-sunny-300 transition-all flex items-center gap-1"
                 @click="clearCanvas"
               >
                 <span>🗑️</span>
@@ -97,7 +97,7 @@
           <!-- Responsive Drawing Canvas with Subtle Dot-Grid Math Paper -->
           <div
             ref="containerRef"
-            class="relative w-full h-56 sm:h-64 rounded-2xl border-2 border-dashed border-sky-300 bg-white overflow-hidden shadow-inner scratchpad-grid"
+            class="relative w-full h-48 sm:h-64 rounded-2xl border-2 border-dashed border-sky-300 bg-white overflow-hidden shadow-inner scratchpad-grid"
           >
             <canvas
               ref="canvasRef"
