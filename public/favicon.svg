@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#fda4af" />
+      <stop offset="100%" stop-color="#a78bfa" />
+    </linearGradient>
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Badge Background matching Navbar Logo -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" />
+
+  <!-- Abacus (Sempoa) Inner Backing -->
+  <rect x="12" y="14" width="40" height="36" rx="5" fill="#fffdf7" />
+
+  <!-- Horizontal Rods -->
+  <line x1="14" y1="23" x2="50" y2="23" stroke="#94a3b8" stroke-width="2.4" />
+  <line x1="14" y1="32" x2="50" y2="32" stroke="#94a3b8" stroke-width="2.4" />
+  <line x1="14" y1="41" x2="50" y2="41" stroke="#94a3b8" stroke-width="2.4" />
+
+  <!-- Row 1 Beads (Sky Blue) -->
+  <rect x="16" y="19" width="6.5" height="8" rx="3.2" fill="#0ea5e9" stroke="#0369a1" stroke-width="1" />
+  <rect x="23.5" y="19" width="6.5" height="8" rx="3.2" fill="#38bdf8" stroke="#0369a1" stroke-width="1" />
+  <rect x="41.5" y="19" width="6.5" height="8" rx="3.2" fill="#0ea5e9" stroke="#0369a1" stroke-width="1" />
+
+  <!-- Row 2 Beads (Coral Pink/Red) -->
+  <rect x="16" y="28" width="6.5" height="8" rx="3.2" fill="#f43f5e" stroke="#be123c" stroke-width="1" />
+  <rect x="34" y="28" width="6.5" height="8" rx="3.2" fill="#fb7185" stroke="#be123c" stroke-width="1" />
+  <rect x="41.5" y="28" width="6.5" height="8" rx="3.2" fill="#f43f5e" stroke="#be123c" stroke-width="1" />
+
+  <!-- Row 3 Beads (Mint Green & Sunny Gold) -->
+  <rect x="16" y="37" width="6.5" height="8" rx="3.2" fill="#10b981" stroke="#047857" stroke-width="1" />
+  <rect x="23.5" y="37" width="6.5" height="8" rx="3.2" fill="#34d399" stroke="#047857" stroke-width="1" />
+  <rect x="31" y="37" width="6.5" height="8" rx="3.2" fill="#facc15" stroke="#a16207" stroke-width="1" />
+  <rect x="41.5" y="37" width="6.5" height="8" rx="3.2" fill="#10b981" stroke="#047857" stroke-width="1" />
+
+  <!-- Wooden Outer Frame of Abacus -->
+  <rect x="11" y="13" width="42" height="38" rx="6" fill="none" stroke="url(#frameGrad)" stroke-width="4.5" />
+</svg>
