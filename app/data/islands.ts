@@ -1,0 +1,237 @@
+// ============================================
+// MathQuest Kids — Island & World Data
+// With Interactive Mini-Stories (Bilingual ID / EN)
+// ============================================
+import type { Island, Badge, IslandId, QuestStage } from '~~/shared/types/math'
+
+/** All available islands in the adventure */
+export const ISLANDS: Island[] = [
+  {
+    id: 'number-lagoon',
+    name: 'Number Lagoon',
+    nameId: 'Laguna Angka',
+    emoji: '🏝️',
+    description: 'Explore counting & place value!',
+    descriptionId: 'Jelajahi hitung & nilai tempat!',
+    introStory: 'Welcome to Number Lagoon, where sparkling starfish hide secret numbers along the beach! Help your animal buddy count the treasures and read their place values. Ready to splash into fun?',
+    introStoryId: 'Selamat datang di Laguna Angka, tempat bintang laut berkilau menyimpan angka rahasia di tepi pantai! Bantu teman hewanmu menghitung harta karun dan membaca nilai tempatnya. Siap bermain sambil belajar?',
+    outroStory: 'Hooray! The starfish of Number Lagoon are glowing brightly because of your awesome counting skills! You unlocked new waves of math power!',
+    outroStoryId: 'Hore! Bintang laut di Laguna Angka kini bersinar terang berkat ketelitianmu berhitung! Kamu baru saja membuka kekuatan angka baru!',
+    mascotAnimal: 'turtle',
+    topics: ['counting', 'place-value'],
+    color: 'from-sky-400 to-sky-500',
+    softBg: 'from-sky-50 via-white to-mint-50',
+    borderColor: 'border-sky-300',
+    bgEmoji: '🐠',
+    stagesCount: 4,
+    minGrade: 1,
+  },
+  {
+    id: 'operation-peaks',
+    name: 'Operation Peaks',
+    nameId: 'Puncak Operasi',
+    emoji: '⛰️',
+    description: 'Conquer +, −, ×, ÷!',
+    descriptionId: 'Taklukkan +, −, ×, ÷!',
+    introStory: 'High up in Operation Peaks, friendly mountain birds build bridges with +, −, ×, and ÷ stones! Every right answer lifts us higher toward the sunny summit. Let us climb together!',
+    introStoryId: 'Di ketinggian Puncak Operasi, burung gunung yang ramah membangun jembatan dari batu +, −, ×, dan ÷! Setiap jawaban benarmu membawa kita lebih dekat ke puncak cerah. Ayo mendaki bersama!',
+    outroStory: 'Woohoo! You reached a new lookout at Operation Peaks! The mountain breeze is cheering for your super calculation skills!',
+    outroStoryId: 'Wuhu! Kamu berhasil mencapai puncak baru di Puncak Operasi! Angin pegunungan ikut bersorak untuk kemampuan hitungmu yang hebat!',
+    mascotAnimal: 'fox',
+    topics: ['addition', 'subtraction', 'multiplication', 'division'],
+    color: 'from-coral-400 to-coral-500',
+    softBg: 'from-coral-50 via-white to-sunny-50',
+    borderColor: 'border-coral-300',
+    bgEmoji: '🦅',
+    stagesCount: 4,
+    minGrade: 1,
+  },
+  {
+    id: 'pattern-bridge',
+    name: 'Pattern Bridge',
+    nameId: 'Jembatan Pola',
+    emoji: '🌉',
+    description: 'Find patterns & sequences!',
+    descriptionId: 'Temukan pola & urutan!',
+    introStory: 'Pattern Bridge lights up with rainbow tiles whenever someone spots the missing number! Put on your detective hat and look closely at how each step jumps. You can crack every code!',
+    introStoryId: 'Jembatan Pola akan menyala warna-warni setiap kali ada yang menemukan angka yang hilang! Pakai topi detektifmu dan perhatikan loncatan tiap angkanya. Kamu pasti bisa memecahkan kodenya!',
+    outroStory: 'Brilliant detective work! The rainbow tiles of Pattern Bridge are shining all the way across the valley!',
+    outroStoryId: 'Kerja detektif yang keren! Ubin pelangi di Jembatan Pola kini menyala terang membentang melintasi lembah!',
+    mascotAnimal: 'owl',
+    topics: ['patterns'],
+    color: 'from-sunny-400 to-coral-400',
+    softBg: 'from-sunny-50 via-white to-coral-50',
+    borderColor: 'border-sunny-400',
+    bgEmoji: '🌟',
+    stagesCount: 3,
+    minGrade: 1,
+  },
+  {
+    id: 'fraction-archipelago',
+    name: 'Fraction Archipelago',
+    nameId: 'Kepulauan Pecahan',
+    emoji: '🏖️',
+    description: 'Discover fractions & parts!',
+    descriptionId: 'Temukan pecahan & bagian!',
+    introStory: 'Ahoy! At Fraction Archipelago, island chefs share giant pizzas and fruit pies in equal slices! Help divide each treat fairly so everyone gets the right piece. Let us explore fractions!',
+    introStoryId: 'Ahoy! Di Kepulauan Pecahan, koki pulau berbagi pizza dan pai buah dalam potongan sama besar! Bantu membagi setiap bagian dengan adil agar semua teman senang. Yuk jelajahi pecahan!',
+    outroStory: 'Yummy victory! Everyone at Fraction Archipelago got their perfect slice thanks to your fraction mastery!',
+    outroStoryId: 'Kemenangan yang lezat! Semua teman di Kepulauan Pecahan mendapat potongan sempurna berkat kehebatanmu memahami pecahan!',
+    mascotAnimal: 'bunny',
+    topics: ['fractions'],
+    color: 'from-grape-400 to-grape-500',
+    softBg: 'from-grape-50 via-white to-coral-50',
+    borderColor: 'border-grape-300',
+    bgEmoji: '🍕',
+    stagesCount: 4,
+    minGrade: 2,
+  },
+  {
+    id: 'geometry-garden',
+    name: 'Geometry Garden',
+    nameId: 'Taman Geometri',
+    emoji: '🌸',
+    description: 'Shapes, sides & symmetry!',
+    descriptionId: 'Bentuk, sisi & simetri!',
+    introStory: 'Step into Geometry Garden, where blooming flowers grow in triangles, squares, and hexagons! Count the sides and discover hidden shapes with your animal friend. Every shape tells a story!',
+    introStoryId: 'Masuklah ke Taman Geometri, tempat bunga-bunga bermekaran membentuk segitiga, persegi, hingga segi enam! Hitung sisinya dan temukan bentuk rahasia bersama teman hewanmu!',
+    outroStory: 'The flowers in Geometry Garden just burst into colorful confetti! You have an eagle eye for shapes and angles!',
+    outroStoryId: 'Bunga-bunga di Taman Geometri baru saja mekar penuh warna! Matamu sungguh jeli mengenali bentuk dan sudut!',
+    mascotAnimal: 'panda',
+    topics: ['geometry'],
+    color: 'from-mint-400 to-mint-500',
+    softBg: 'from-mint-50 via-white to-sunny-50',
+    borderColor: 'border-mint-300',
+    bgEmoji: '🔷',
+    stagesCount: 3,
+    minGrade: 2,
+  },
+  {
+    id: 'measurement-cove',
+    name: 'Measurement Cove',
+    nameId: 'Teluk Pengukuran',
+    emoji: '⚓',
+    description: 'Length, weight & time!',
+    descriptionId: 'Panjang, berat & waktu!',
+    introStory: 'Welcome aboard at Measurement Cove! Friendly sailors need help measuring ropes, weighing crates, and reading clocks before setting sail. Grab your trusty ruler and let us go!',
+    introStoryId: 'Selamat naik ke kapal di Teluk Pengukuran! Pelaut ramah butuh bantuanmu mengukur tali, menimbang peti, dan membaca waktu sebelum berlayar. Ambil penggarismu dan ayo berangkat!',
+    outroStory: 'Anchors aweigh! Every ship in Measurement Cove is perfectly measured and ready to sail thanks to you!',
+    outroStoryId: 'Angkat jangkar! Semua kapal di Teluk Pengukuran kini terukur sempurna dan siap berlayar berkat bantuanmu!',
+    mascotAnimal: 'turtle',
+    topics: ['measurement'],
+    color: 'from-sky-500 to-grape-500',
+    softBg: 'from-sky-50 via-white to-grape-50',
+    borderColor: 'border-sky-300',
+    bgEmoji: '📏',
+    stagesCount: 3,
+    minGrade: 2,
+  },
+]
+
+/** All available milestone badges (bilingual) */
+export const ALL_BADGES: Badge[] = [
+  {
+    id: 'first-star',
+    name: 'First Star!',
+    nameId: 'Bintang Pertama!',
+    emoji: '⭐',
+    description: 'Earned your very first star!',
+    descriptionId: 'Berhasil meraih bintang pertamamu!',
+  },
+  {
+    id: 'five-streak',
+    name: 'On Fire!',
+    nameId: 'Combo Membara!',
+    emoji: '🔥',
+    description: 'Got 5 correct answers in a row!',
+    descriptionId: 'Menjawab 5 soal benar beruntun!',
+  },
+  {
+    id: 'ten-streak',
+    name: 'Super Streak!',
+    nameId: 'Super Combo!',
+    emoji: '💫',
+    description: 'Got 10 correct answers in a row!',
+    descriptionId: 'Menjawab 10 soal benar beruntun!',
+  },
+  {
+    id: 'island-clear',
+    name: 'Island Explorer',
+    nameId: 'Penjelajah Pulau',
+    emoji: '🗺️',
+    description: 'Completed all stages of an island!',
+    descriptionId: 'Menuntaskan semua tahap di sebuah pulau!',
+  },
+  {
+    id: 'math-wizard',
+    name: 'Math Wizard',
+    nameId: 'Penyihir Matematika',
+    emoji: '🧙‍♂️',
+    description: 'Earned 50 stars total!',
+    descriptionId: 'Mengumpulkan total 50 bintang!',
+  },
+  {
+    id: 'gem-collector',
+    name: 'Gem Collector',
+    nameId: 'Kolektor Berlian',
+    emoji: '💎',
+    description: 'Collected 100 gems!',
+    descriptionId: 'Mengumpulkan 100 berlian berkilau!',
+  },
+  {
+    id: 'perfect-stage',
+    name: 'Perfect Score!',
+    nameId: 'Skor Sempurna!',
+    emoji: '🏆',
+    description: 'Got every question right in a stage!',
+    descriptionId: 'Menjawab semua soal dengan benar dalam 1 tahap!',
+  },
+  {
+    id: 'combo-champion',
+    name: 'Combo Champion',
+    nameId: 'Juara Tantangan Combo',
+    emoji: '🌟',
+    description: 'Conquered a relaxed Bonus Combo Challenge!',
+    descriptionId: 'Menaklukkan Tantangan Combo Bintang dengan tenang!',
+  },
+  {
+    id: 'mistake-crusher',
+    name: 'Bounce Back Hero',
+    nameId: 'Jagoan Pantang Menyerah',
+    emoji: '💪',
+    description: 'Conquered a tricky question in Mistake Practice!',
+    descriptionId: 'Menaklukkan kembali soal keliru di Latihan Ulang!',
+  },
+  {
+    id: 'helper',
+    name: 'Curious Mind',
+    nameId: 'Penjelajah Penasaran',
+    emoji: '🔍',
+    description: 'Used step-by-step hints to learn 5 times!',
+    descriptionId: 'Menggunakan petunjuk belajar sebanyak 5 kali!',
+  },
+]
+
+/** Get stages for a given island (relaxed Bonus Combo final stage, no stressful timer) */
+export function getIslandStages(islandId: IslandId, completedStage: number): QuestStage[] {
+  const island = ISLANDS.find(i => i.id === islandId)
+  if (!island) return []
+
+  return Array.from({ length: island.stagesCount }, (_, i) => {
+    const isFinal = i === island.stagesCount - 1
+    return {
+      stageNumber: i + 1,
+      title: isFinal ? '🌟 Bonus Combo Quest' : `Stage ${i + 1}`,
+      titleId: isFinal ? '🌟 Tantangan Combo Bintang' : `Tahap ${i + 1}`,
+      questionsCount: isFinal ? 7 : 5,
+      isBonusChallenge: isFinal,
+      isMinigame: isFinal,
+      unlocked: i <= completedStage,
+    }
+  })
+}
+
+/** Get island by id */
+export function getIsland(islandId: string): Island | undefined {
+  return ISLANDS.find(i => i.id === islandId)
+}

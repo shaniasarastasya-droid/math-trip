@@ -1,0 +1,458 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Let's Math-Trip! — Cheerful Day & Cozy Starry Night Styles
+   ============================================ */
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply font-body text-gray-800 min-h-screen antialiased transition-colors duration-300;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(254, 240, 138, 0.42) 0%, transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(186, 230, 253, 0.5) 0%, transparent 34%),
+      radial-gradient(circle at 82% 82%, rgba(254, 205, 211, 0.36) 0%, transparent 36%),
+      radial-gradient(circle at 16% 84%, rgba(167, 243, 208, 0.38) 0%, transparent 35%),
+      linear-gradient(160deg, #fffdf4 0%, #f4fbff 48%, #fbf7ff 100%);
+    background-attachment: fixed;
+  }
+
+  /* Large touch targets for kids */
+  button, a, [role="button"] {
+    @apply min-h-[44px] min-w-[44px];
+  }
+}
+
+@layer components {
+  .kid-card {
+    @apply bg-white/95 backdrop-blur-sm rounded-3xl shadow-md border-2 border-white/80 p-5 md:p-6 transition-all duration-300;
+  }
+
+  .kid-card:hover {
+    @apply shadow-xl -translate-y-0.5;
+  }
+
+  .kid-btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-extrabold text-base md:text-lg
+           shadow-md active:scale-95 transition-all duration-200 select-none cursor-pointer
+           focus:outline-none focus:ring-4 focus:ring-offset-2;
+  }
+
+  .kid-btn-primary {
+    @apply kid-btn bg-gradient-to-r from-grape-500 to-grape-600 text-white
+           hover:brightness-105 active:translate-y-0.5 focus:ring-grape-300;
+    border-bottom: 4px solid #6d28d9;
+  }
+
+  .kid-btn-success {
+    @apply kid-btn bg-gradient-to-r from-mint-400 to-mint-500 text-white
+           hover:brightness-105 active:translate-y-0.5 focus:ring-mint-300;
+    border-bottom: 4px solid #059669;
+  }
+
+  .kid-btn-warning {
+    @apply kid-btn bg-gradient-to-r from-sunny-300 to-sunny-400 text-gray-900
+           hover:brightness-105 active:translate-y-0.5 focus:ring-sunny-300;
+    border-bottom: 4px solid #eab308;
+  }
+
+  .kid-btn-coral {
+    @apply kid-btn bg-gradient-to-r from-coral-400 to-coral-500 text-white
+           hover:brightness-105 active:translate-y-0.5 focus:ring-coral-300;
+    border-bottom: 4px solid #e11d48;
+  }
+
+  .kid-btn-sky {
+    @apply kid-btn bg-gradient-to-r from-sky-400 to-sky-500 text-white
+           hover:brightness-105 active:translate-y-0.5 focus:ring-sky-300;
+    border-bottom: 4px solid #0284c7;
+  }
+
+  .kid-btn-primary:active,
+  .kid-btn-success:active,
+  .kid-btn-warning:active,
+  .kid-btn-coral:active,
+  .kid-btn-sky:active {
+    border-bottom-width: 0;
+  }
+
+  .island-card {
+    @apply kid-card cursor-pointer hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .star-icon {
+    @apply text-sunny-400 drop-shadow-sm;
+  }
+
+  .progress-bar {
+    @apply h-4 bg-gray-100 rounded-full overflow-hidden border border-gray-200/70;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+}
+
+@layer utilities {
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-md {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+}
+
+/* ============================================
+   COZY STARRY NIGHT MODE (Kid-Friendly, Soft on Eyes)
+   Uses warm deep twilight indigo instead of harsh black,
+   paired with soft cream text and glowing pastel accents.
+   ============================================ */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  color: #edf2ff;
+  background:
+    radial-gradient(2px 2px at 14% 18%, rgba(254, 240, 138, 0.55), transparent),
+    radial-gradient(2px 2px at 32% 8%, rgba(186, 230, 253, 0.5), transparent),
+    radial-gradient(2px 2px at 78% 16%, rgba(254, 240, 138, 0.5), transparent),
+    radial-gradient(2px 2px at 88% 36%, rgba(221, 214, 254, 0.45), transparent),
+    radial-gradient(2px 2px at 22% 62%, rgba(167, 243, 208, 0.4), transparent),
+    radial-gradient(2px 2px at 66% 74%, rgba(254, 240, 138, 0.45), transparent),
+    radial-gradient(circle at 14% 14%, rgba(250, 204, 21, 0.09) 0%, transparent 34%),
+    radial-gradient(circle at 86% 12%, rgba(56, 189, 248, 0.11) 0%, transparent 36%),
+    radial-gradient(circle at 82% 84%, rgba(167, 139, 250, 0.13) 0%, transparent 38%),
+    radial-gradient(circle at 18% 82%, rgba(52, 211, 153, 0.10) 0%, transparent 36%),
+    linear-gradient(160deg, #161b30 0%, #1c223c 50%, #231e3a 100%);
+  background-attachment: fixed;
+}
+
+/* Header & Navigation Bar in Night Mode */
+html.dark header {
+  background-color: rgba(24, 30, 54, 0.9) !important;
+  border-color: rgba(165, 180, 252, 0.2) !important;
+}
+
+/* Cozy Midnight Cards */
+html.dark .kid-card {
+  background-color: rgba(34, 42, 72, 0.94);
+  border-color: rgba(165, 180, 252, 0.24);
+  box-shadow: 0 10px 26px rgba(9, 12, 28, 0.38);
+}
+
+html.dark .kid-card:hover {
+  box-shadow: 0 14px 32px rgba(9, 12, 28, 0.5);
+}
+
+/* Progress Bar Track */
+html.dark .progress-bar {
+  background-color: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Soft Neutral & White Surfaces -> Cozy Twilight Slate */
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/70,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: rgba(38, 47, 80, 0.92) !important;
+}
+
+html.dark .bg-gray-200 {
+  background-color: rgba(56, 68, 108, 0.85) !important;
+}
+
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover,
+html.dark .hover\:bg-gray-200:hover {
+  background-color: rgba(52, 64, 104, 0.95) !important;
+}
+
+/* Soft Pastel Surfaces -> Dreamy Moonlit Tints */
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-100 {
+  background-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+html.dark .bg-grape-50,
+html.dark .bg-grape-50\/80,
+html.dark .bg-grape-100,
+html.dark .bg-grape-100\/80 {
+  background-color: rgba(167, 139, 250, 0.18) !important;
+}
+
+html.dark .bg-mint-50,
+html.dark .bg-mint-50\/90,
+html.dark .bg-mint-50\/80,
+html.dark .bg-mint-100,
+html.dark .bg-mint-200\/70 {
+  background-color: rgba(52, 211, 153, 0.16) !important;
+}
+
+html.dark .bg-coral-50,
+html.dark .bg-coral-50\/70,
+html.dark .bg-coral-100 {
+  background-color: rgba(251, 113, 133, 0.18) !important;
+}
+
+html.dark .bg-sunny-50,
+html.dark .bg-sunny-50\/80,
+html.dark .bg-sunny-100,
+html.dark .bg-sunny-100\/80,
+html.dark .bg-sunny-200,
+html.dark .bg-sunny-200\/80 {
+  background-color: rgba(250, 204, 21, 0.18) !important;
+}
+
+/* Hover states on soft pastels in Night Mode */
+html.dark .hover\:bg-sky-50:hover,
+html.dark .hover\:bg-sky-100:hover,
+html.dark .hover\:bg-sky-200:hover {
+  background-color: rgba(56, 189, 248, 0.26) !important;
+}
+
+html.dark .hover\:bg-grape-50:hover,
+html.dark .hover\:bg-grape-100:hover,
+html.dark .hover\:bg-grape-200:hover {
+  background-color: rgba(167, 139, 250, 0.28) !important;
+}
+
+html.dark .hover\:bg-mint-50:hover,
+html.dark .hover\:bg-mint-100:hover,
+html.dark .hover\:bg-mint-200:hover {
+  background-color: rgba(52, 211, 153, 0.26) !important;
+}
+
+html.dark .hover\:bg-coral-50:hover,
+html.dark .hover\:bg-coral-100:hover,
+html.dark .hover\:bg-coral-200:hover {
+  background-color: rgba(251, 113, 133, 0.28) !important;
+}
+
+html.dark .hover\:bg-sunny-50:hover,
+html.dark .hover\:bg-sunny-100:hover,
+html.dark .hover\:bg-sunny-200:hover {
+  background-color: rgba(250, 204, 21, 0.28) !important;
+}
+
+/* Harmonious Twilight Gradient Stops for Pastel Cards & Banners */
+html.dark .from-sky-50,
+html.dark .from-sky-100,
+html.dark .from-sky-50\/70 {
+  --tw-gradient-from: #1d3152 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(29 49 82 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .from-sunny-50,
+html.dark .from-sunny-100,
+html.dark .from-sunny-100\/90,
+html.dark .from-sunny-200 {
+  --tw-gradient-from: #352f46 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(53 47 70 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .from-coral-50,
+html.dark .from-coral-100,
+html.dark .from-coral-100\/90 {
+  --tw-gradient-from: #3b2640 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(59 38 64 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .from-mint-50,
+html.dark .from-mint-100 {
+  --tw-gradient-from: #1b3640 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(27 54 64 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .from-grape-50,
+html.dark .from-grape-100,
+html.dark .from-grape-200,
+html.dark .from-gray-50,
+html.dark .from-white {
+  --tw-gradient-from: #27254d var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(39 37 77 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .via-white,
+html.dark .via-sunny-50,
+html.dark .via-sunny-50\/70,
+html.dark .via-sunny-100,
+html.dark .via-sunny-100\/80,
+html.dark .via-sunny-100\/85,
+html.dark .via-mint-50,
+html.dark .via-coral-100 {
+  --tw-gradient-to: rgb(34 42 72 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #232b4a var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.dark .to-white,
+html.dark .to-sky-50,
+html.dark .to-sky-50\/40,
+html.dark .to-sky-100,
+html.dark .to-mint-50,
+html.dark .to-mint-100,
+html.dark .to-sunny-50,
+html.dark .to-sunny-100,
+html.dark .to-coral-50,
+html.dark .to-coral-100,
+html.dark .to-coral-100\/80,
+html.dark .to-grape-50,
+html.dark .to-grape-100,
+html.dark .to-grape-100\/80 {
+  --tw-gradient-to: #26294b var(--tw-gradient-to-position) !important;
+}
+
+/* Soft Gentle Borders in Night Mode */
+html.dark .border-white,
+html.dark .border-white\/80,
+html.dark .border-white\/70,
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-200\/80,
+html.dark .border-gray-300 {
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.dark .border-sky-100,
+html.dark .border-sky-200,
+html.dark .border-sky-300 {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+html.dark .border-grape-100,
+html.dark .border-grape-200,
+html.dark .border-grape-300 {
+  border-color: rgba(167, 139, 250, 0.38) !important;
+}
+
+html.dark .border-mint-200,
+html.dark .border-mint-300 {
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+html.dark .border-coral-200,
+html.dark .border-coral-300 {
+  border-color: rgba(251, 113, 133, 0.38) !important;
+}
+
+html.dark .border-sunny-200,
+html.dark .border-sunny-300,
+html.dark .border-sunny-400 {
+  border-color: rgba(250, 204, 21, 0.4) !important;
+}
+
+/* Soft, Crisp, Eye-Friendly Text Hierarchy */
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: #f4f7ff !important;
+}
+
+html.dark .text-gray-700 {
+  color: #e2e8f5 !important;
+}
+
+html.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-gray-500 {
+  color: #a8b7d4 !important;
+}
+
+html.dark .text-gray-400 {
+  color: #8b9bb8 !important;
+}
+
+html.dark .text-sky-700,
+html.dark .text-sky-800 {
+  color: #7dd3fc !important;
+}
+
+html.dark .text-grape-600,
+html.dark .text-grape-700,
+html.dark .text-grape-800 {
+  color: #c4b5fd !important;
+}
+
+html.dark .text-mint-700,
+html.dark .text-mint-800,
+html.dark .text-mint-900 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .text-coral-600,
+html.dark .text-coral-700,
+html.dark .text-coral-800 {
+  color: #fda4af !important;
+}
+
+html.dark .text-sunny-700,
+html.dark .text-sunny-800,
+html.dark .text-sunny-900 {
+  color: #fde047 !important;
+}
+
+/* Protect High-Contrast Dark Text on Bright Yellow Buttons & Highlights */
+html.dark .kid-btn-warning,
+html.dark .bg-sunny-300,
+html.dark .bg-sunny-400 {
+  color: #1e293b !important;
+}
+
+/* Protect Brand Gradient Text to Shine Brightly at Night */
+html.dark .bg-clip-text.text-transparent {
+  filter: brightness(1.22);
+}
+
+/* Form selects & inputs in Night Mode */
+html.dark select,
+html.dark input[type="number"],
+html.dark input[type="text"] {
+  background-color: rgba(30, 41, 74, 0.95) !important;
+  color: #f4f7ff !important;
+}
+
+html.dark select option {
+  background-color: #1e2645;
+  color: #f4f7ff;
+}
+
+/* Respect accessibility preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-gentle,
+  .animate-float-slow,
+  .animate-bounce,
+  .animate-bounce-slow,
+  .animate-wiggle,
+  .animate-wiggle-once,
+  .animate-sparkle,
+  .animate-pulse,
+  .animate-shake {
+    animation: none !important;
+    transition: none !important;
+  }
+}
