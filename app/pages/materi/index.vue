@@ -32,17 +32,17 @@
         </ClientOnly>
       </div>
 
-      <!-- Quick Grade Selector Pills -->
-      <div class="flex flex-col sm:flex-row items-center gap-2 justify-center w-full sm:w-auto">
-        <span class="text-xs font-black text-gray-500 uppercase tracking-wide">
+      <!-- Quick Grade Selector Pills (exact 44x44px precision squares on mobile & desktop!) -->
+      <div class="flex flex-col sm:flex-row items-center gap-2.5 justify-center">
+        <span class="text-xs font-black text-gray-500 uppercase tracking-wide shrink-0">
           {{ language === 'id' ? 'Pilih Kelas:' : 'Select Grade:' }}
         </span>
-        <div class="grid grid-cols-6 gap-2 w-full max-w-[330px] sm:w-auto sm:flex">
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           <button
             v-for="g in 6"
             :key="g"
             type="button"
-            class="w-full aspect-square sm:w-11 sm:h-11 min-h-[44px] rounded-2xl font-black text-base transition-all duration-200 flex items-center justify-center"
+            class="w-11 h-11 shrink-0 rounded-2xl font-black text-base transition-all duration-200 flex items-center justify-center active:scale-95"
             :class="grade === g
               ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white shadow-md scale-105'
               : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-grape-300'"

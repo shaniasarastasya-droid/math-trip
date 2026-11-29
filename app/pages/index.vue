@@ -51,27 +51,25 @@
             </div>
           </ClientOnly>
 
-          <!-- Quick Grade Picker Pills (chunky, kid-friendly 44x44px squares on all screens!) -->
+          <!-- Quick Grade Picker Pills (exact 44x44px precision squares on mobile & desktop!) -->
           <ClientOnly>
-            <div class="space-y-2 pt-1">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-center lg:justify-start gap-2.5">
-                <span class="text-xs sm:text-sm font-black text-gray-600 uppercase tracking-wide">
-                  {{ isEn ? 'Grade:' : 'Kelas:' }}
-                </span>
-                <div class="grid grid-cols-6 gap-2 w-full max-w-[330px] mx-auto sm:mx-0 sm:w-auto sm:flex sm:gap-2.5">
-                  <button
-                    v-for="g in 6"
-                    :key="g"
-                    type="button"
-                    class="w-full aspect-square sm:w-11 sm:h-11 min-h-[44px] rounded-2xl font-black text-base transition-all border-2 flex items-center justify-center shadow-xs active:scale-95"
-                    :class="grade === g
-                      ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white border-grape-600 shadow-md scale-105'
-                      : 'bg-white/95 text-gray-700 border-white hover:border-sky-300'"
-                    @click="pickGrade(g as GradeLevel)"
-                  >
-                    {{ g }}
-                  </button>
-                </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 pt-1">
+              <span class="text-xs sm:text-sm font-black text-gray-600 uppercase tracking-wide shrink-0">
+                {{ isEn ? 'Grade:' : 'Kelas:' }}
+              </span>
+              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                <button
+                  v-for="g in 6"
+                  :key="g"
+                  type="button"
+                  class="w-11 h-11 shrink-0 rounded-2xl font-black text-base transition-all border-2 flex items-center justify-center shadow-xs active:scale-95"
+                  :class="grade === g
+                    ? 'bg-gradient-to-r from-grape-500 to-sky-500 text-white border-grape-600 shadow-md scale-105'
+                    : 'bg-white/95 text-gray-700 border-white hover:border-sky-300'"
+                  @click="pickGrade(g as GradeLevel)"
+                >
+                  {{ g }}
+                </button>
               </div>
             </div>
           </ClientOnly>
